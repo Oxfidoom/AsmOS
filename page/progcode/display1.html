@@ -1,0 +1,121 @@
+<!doctype html>
+<body>
+<pre>
+  <a href="https://oxfidoom.github.io/AsmOS/page/progcode/progcode.html">KEMBALI</a>
+</pre>
+<pre>
+  <code>
+package display1;
+use OpenGL qw(:all);
+use OpenGL::GLUT qw(:all);
+use Exporter 'import';
+our @EXPORT = qw( inita aa);
+use Imager;
+my $texturejagung;
+my $texturelumbung;
+my $texturerumah;
+my $textureawan1;
+my $texturechar1;
+my $texturechar2;
+my $texturechar1pic;
+my $texturechar2pic;
+my $texturetransparan;
+sub Imagera{
+	my ($file) = @_;
+	my $img = Imager->new(file=>$file);
+	$img = $img->flip(dir=>'v')
+	           ->convert(matrix=>[[1,0,0],[0,1,0],[0,0,1]]);
+	my $lebar = $img->getwidth();
+	my $tinggi = $img->getheight();
+	
+	my $raw;
+	$img->write(
+	data => \$raw, type => 'raw', raw_datachannel => 3
+	);
+	my ($tex) = glGenTextures_p(1);
+	glBindTexture(GL_TEXTURE_2D, $tex);
+	
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WARP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WARP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glTexImage2D_s(GL_TEXTURE_2D, 0, GL_RGB, $lebar, $tinggi, 0, GL_RGB, GL_UNSIGNED_BYTE, $raw);
+	
+	return $tex;
+}
+sub inita{
+	glEnable(GL_TEXTURE_2D);
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	$texturejagung = Imagera('jagung.png');
+	$texturelumbung = Imagera('lumbung.png');
+	$texturerumah = Imagera('rumah.png');
+	$texturechar1pic = Imagera('char1pic.png');
+	$texturechar2pic = Imagera('char2pic.png');
+	$texturetransparan = Imagera('transparan.png');
+
+}
+sub aa{
+	glBindTexture(GL_TEXTURE_2D, $texturejagung);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(0.5,-0.2);
+	glTexCoord2f(1,0);glVertex2f(0.5,-0.3);
+	glTexCoord2f(0,0);glVertex2f(0,-0.3);
+	glTexCoord2f(0,1);glVertex2f(0,-0.2);
+	glEnd();
+	glBindTexture(GL_TEXTURE_2D, $texturejagung);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(1,-0.2);
+	glTexCoord2f(1,0);glVertex2f(1,-0.3);
+	glTexCoord2f(0,0);glVertex2f(0.4,-0.3);
+	glTexCoord2f(0,1);glVertex2f(0.4,-0.2);
+	glEnd();
+	glBindTexture(GL_TEXTURE_2D, $texturelumbung);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-0.5,0.1);
+	glTexCoord2f(1,0);glVertex2f(-0.5,-0.3);
+	glTexCoord2f(0,0);glVertex2f(0,-0.3);
+	glTexCoord2f(0,1);glVertex2f(0,0.1);
+	glEnd();
+	glBindTexture(GL_TEXTURE_2D, $texturerumah);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-1.0,-0.04);
+	glTexCoord2f(1,0);glVertex2f(-1.0,-0.3);
+	glTexCoord2f(0,0);glVertex2f(-0.6,-0.3);
+	glTexCoord2f(0,1);glVertex2f(-0.6,-0.04);
+	glEnd();
+}
+sub b {
+	glBindTexture(GL_TEXTURE_2D, $texturechar1pic);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-0.9,-0.5);
+	glTexCoord2f(1,0);glVertex2f(-0.9,-0.8);
+	glTexCoord2f(0,0);glVertex2f(-0.5,-0.8);
+	glTexCoord2f(0,1);glVertex2f(-0.5,-0.5);
+	glEnd();
+}
+sub c {
+	glBindTexture(GL_TEXTURE_2D, $texturechar2pic);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-0.9,-0.5);
+	glTexCoord2f(1,0);glVertex2f(-0.9,-0.8);
+	glTexCoord2f(0,0);glVertex2f(-0.5,-0.8);
+	glTexCoord2f(0,1);glVertex2f(-0.5,-0.5);
+	glEnd();
+}
+sub d {
+	glBindTexture(GL_TEXTURE_2D, $texturetransparan);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-0.9,-0.5);
+	glTexCoord2f(1,0);glVertex2f(-0.9,-0.8);
+	glTexCoord2f(0,0);glVertex2f(-0.5,-0.8);
+	glTexCoord2f(0,1);glVertex2f(-0.5,-0.5);
+	glEnd();
+}
+	
+1;
+  </code>
+</pre>
+</body>
