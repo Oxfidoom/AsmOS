@@ -1,0 +1,58 @@
+<!doctype html>
+<body>
+<pre>
+  <a href="https://oxfidoom.github.io/AsmOS/page/progcode/progcode.html">KEMBALI</a>
+</pre>
+<pre>
+  <code>
+package display98;
+use OpenGL qw(:all);
+use OpenGL::GLUT qw(:all);
+use Exporter 'import';
+our @EXPORT = qw(init98 a98);
+use Imager;
+my $texturerumahibadah;
+sub Imager98{
+	my ($file) = @_;
+	my $img = Imager->new(file=>$file);
+	$img = $img->flip(dir=>'v')
+	           ->convert(matrix=>[[1,0,0],[0,1,0],[0,0,1]]);
+	my $lebar = $img->getwidth();
+	my $tinggi = $img->getheight();
+	
+	my $raw;
+	$img->write(
+	data => \$raw, type => 'raw', raw_datachannel => 3
+	);
+	my ($tex) = glGenTextures_p(1);
+	glBindTexture(GL_TEXTURE_2D, $tex);
+	
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WARP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WARP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glTexImage2D_s(GL_TEXTURE_2D, 0, GL_RGB, $lebar, $tinggi, 0, GL_RGB, GL_UNSIGNED_BYTE, $raw);
+	
+	return $tex;
+}
+sub init98{
+	glEnable(GL_TEXTURE_2D);
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	$texturepohon1 = Imager98('pohon1.png');
+}
+sub a98{
+	glBindTexture(GL_TEXTURE_2D, $texturepohon1);
+	glBegin(GL_POLYGON);
+	glTexCoord2f(1,1);glVertex2f(-0.5,0.1);
+	glTexCoord2f(1,0);glVertex2f(-0.5,-0.3);
+	glTexCoord2f(0,0);glVertex2f(0,-0.3);
+	glTexCoord2f(0,1);glVertex2f(0,0.1);
+	glEnd();
+}
+1;
+  </code>
+</pre>
+</body>
