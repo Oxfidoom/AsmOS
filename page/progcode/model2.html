@@ -1,0 +1,472 @@
+<!doctype html>
+<body>
+<pre>
+  <a href="https://oxfidoom.github.io/AsmOS/page/progcode/progcode.html">KEMBALI</a>
+</pre>
+<pre>
+  <code>
+package model2;
+use OpenGL qw(:all);
+use OpenGL::GLUT qw(:all);
+use Exporter 'import';
+our @EXPORT = qw(head neck body handLa handLb handRa handRb footLa footLb footRa footRb);
+
+
+sub head {
+########head
+glPushMatrix();
+glTranslatef(0, -0.6, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.08,1.8,0.08);
+	glVertex3f(0.08,1.55,0.08);
+	glVertex3f(0.12,1.55,0.02);
+	glVertex3f(0.12,1.8,0.02);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.08,1.8,0.08);
+	glVertex3f(0.08,1.55,0.08);
+	glVertex3f(0.02,1.55,0.08);
+	glVertex3f(0.02,1.8,0.08);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.08,1.8,-0.08);
+	glVertex3f(0.08,1.55,-0.08);
+	glVertex3f(0.12,1.55,-0.02);
+	glVertex3f(0.12,1.8,-0.02);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(-0.02,1.8,0.02);
+	glVertex3f(-0.02,1.55,0.02);
+	glVertex3f(-0.02,1.55,-0.02);
+	glVertex3f(-0.02,1.8,-0.02);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.08,1.8,-0.08);
+	glVertex3f(0.08,1.55,-0.08);
+	glVertex3f(0.02,1.55,-0.08);
+	glVertex3f(0.02,1.8,-0.08);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.02,1.8,-0.08);
+	glVertex3f(0.02,1.55,-0.08);
+	glVertex3f(-0.02,1.55,-0.02);
+	glVertex3f(-0.02,1.8,-0.02);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.12,1.8,0.02);
+	glVertex3f(0.12,1.55,0.02);
+	glVertex3f(0.12,1.55,-0.02);
+	glVertex3f(0.12,1.8,-0.02);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.02,1.8,0.08);
+	glVertex3f(0.02,1.55,0.08);
+	glVertex3f(-0.02,1.55,0.02);
+	glVertex3f(-0.02,1.8,0.02);
+	glEnd();
+glPopMatrix();
+}
+sub neck {
+########neck
+glPushMatrix();
+glTranslatef(0, -0.6, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.05,1.55,0.05);
+	glVertex3f(0.05,1.4,0.05);
+	glVertex3f(0.1,1.4,0);
+	glVertex3f(0.1,1.55,0);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.05,1.55,-0.05);
+	glVertex3f(0.05,1.4,-0.05);
+	glVertex3f(0.1,1.4,0);
+	glVertex3f(0.1,1.55,0);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.05,1.55,-0.05);
+	glVertex3f(0.05,1.4,-0.05);
+	glVertex3f(0.0,1.4,0);
+	glVertex3f(0.0,1.55,0);
+	glColor3f(0.6,0.2,0);
+	glVertex3f(0.05,1.55,0.05);
+	glVertex3f(0.05,1.4,0.05);
+	glVertex3f(0.0,1.4,0);
+	glVertex3f(0.0,1.55,0);
+	glEnd();
+glPopMatrix();	
+}
+sub body {
+#BODY
+glPushMatrix();
+glTranslatef(0, -0.6, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(-0.05,0.6,0.05);
+	glVertex3f(-0.05,1.4,0.05);
+	glVertex3f(0.15,1.4,0.05);
+	glVertex3f(0.15,0.6,0.05);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(-0.05,0.6,-0.05);
+	glVertex3f(-0.05,1.4,-0.05);
+	glVertex3f(0.15,1.4,-0.05);
+	glVertex3f(0.15,0.6,-0.05);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(-0.05,0.6,0.05);
+	glVertex3f(-0.05,1.4,0.05);
+	glVertex3f(-0.1,1.4,0);
+	glVertex3f(-0.1,0.6,0);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(-0.05,0.6,-0.05);
+	glVertex3f(-0.05,1.4,-0.05);
+	glVertex3f(-0.1,1.4,0);
+	glVertex3f(-0.1,0.6,0);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(0.15,0.6,-0.05);
+	glVertex3f(0.15,1.4,-0.05);
+	glVertex3f(0.2,1.4,0);
+	glVertex3f(0.2,0.6,0);
+	glColor3f(0.3,0.3,0.3);
+	glVertex3f(0.15,0.6,0.05);
+	glVertex3f(0.15,1.4,0.05);
+	glVertex3f(0.2,1.4,0);
+	glVertex3f(0.2,0.6,0);
+	glEnd();
+glPopMatrix();
+}
+sub handLa {
+#L
+glPushMatrix();
+glTranslatef(0, -1.3, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,1,0);
+	glVertex3f(-0.13,0.8,0.05);
+	glVertex3f(-0.08,1.4,0.05);
+	glVertex3f(-0.13,1.4,0);
+	glVertex3f(-0.18,0.8,0);
+	glColor3f(0,1,0.6);
+	glVertex3f(-0.13,0.8,-0.05);
+	glVertex3f(-0.08,1.4,-0.05);
+	glVertex3f(-0.13,1.4,0);
+	glVertex3f(-0.18,0.8,0);
+	glColor3f(0,0,1);
+	glVertex3f(-0.13,0.8,0.05);
+	glVertex3f(-0.08,1.4,0.05);
+	glVertex3f(-0.03,1.4,0);
+	glVertex3f(-0.08,0.8,0);
+	glColor3f(0,0,1);
+	glVertex3f(-0.13,0.8,-0.05);
+	glVertex3f(-0.08,1.4,-0.05);
+	glVertex3f(-0.03,1.4,0);
+	glVertex3f(-0.08,0.8,0);
+	glEnd();
+glPopMatrix();
+}
+sub handLb {
+#L
+glPushMatrix();
+glTranslatef(0, -1.3, 0);
+	glBegin(GL_QUADS);
+	glColor3f(1,0.6,0);
+	glVertex3f(-0.13,0.8,0.05);
+	glVertex3f(-0.13,0.3,0.05);
+	glVertex3f(-0.18,0.3,0);
+	glVertex3f(-0.18,0.8,0);
+	glColor3f(0.6,0.6,0);
+	glVertex3f(-0.13,0.8,-0.05);
+	glVertex3f(-0.13,0.3,-0.05);
+	glVertex3f(-0.18,0.3,0);
+	glVertex3f(-0.18,0.8,0);
+	glColor3f(0.2,0.6,0);
+	glVertex3f(-0.13,0.8,-0.05);
+	glVertex3f(-0.13,0.3,-0.05);
+	glVertex3f(-0.08,0.3,0);
+	glVertex3f(-0.08,0.8,0);
+	glColor3f(0.5,0.1,0);
+	glVertex3f(-0.13,0.8,0.05);
+	glVertex3f(-0.13,0.3,0.05);
+	glVertex3f(-0.08,0.3,0);
+	glVertex3f(-0.08,0.8,0);
+	glEnd();
+glPopMatrix();
+}
+sub handRa {
+#R
+glPushMatrix();
+glTranslatef(0, -1.3, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,1,0);
+	glVertex3f(0.24,0.8,0.05);
+	glVertex3f(0.19,1.4,0.05);
+	glVertex3f(0.24,1.4,0);
+	glVertex3f(0.29,0.8,0);
+	glColor3f(0,1,0.6);
+	glVertex3f(0.24,0.8,-0.05);
+	glVertex3f(0.19,1.4,-0.05);
+	glVertex3f(0.24,1.4,0);
+	glVertex3f(0.29,0.8,0);
+	glColor3f(0,0,1);
+	glVertex3f(0.24,0.8,0.05);
+	glVertex3f(0.19,1.4,0.05);
+	glVertex3f(0.14,1.4,0);
+	glVertex3f(0.19,0.8,0);
+	glColor3f(0,0,1);
+	glVertex3f(0.24,0.8,-0.05);
+	glVertex3f(0.19,1.4,-0.05);
+	glVertex3f(0.14,1.4,0);
+	glVertex3f(0.19,0.8,0);
+	glEnd();
+glPopMatrix();
+}
+sub handRb {
+#R
+glPushMatrix();
+glTranslatef(0, -1.3, 0);
+	glBegin(GL_QUADS);
+	glColor3f(1,0.6,0);
+	glVertex3f(0.24,0.8,0.05);
+	glVertex3f(0.24,0.3,0.05);
+	glVertex3f(0.29,0.3,0);
+	glVertex3f(0.29,0.8,0);
+	glColor3f(0.6,0.6,0);
+	glVertex3f(0.24,0.8,-0.05);
+	glVertex3f(0.24,0.3,-0.05);
+	glVertex3f(0.29,0.3,0);
+	glVertex3f(0.29,0.8,0);
+	glColor3f(0.2,0.6,0);
+	glVertex3f(0.24,0.8,-0.05);
+	glVertex3f(0.24,0.3,-0.05);
+	glVertex3f(0.19,0.3,0);
+	glVertex3f(0.19,0.8,0);
+	glColor3f(0.5,0.1,0);
+	glVertex3f(0.24,0.8,0.05);
+	glVertex3f(0.24,0.3,0.05);
+	glVertex3f(0.19,0.3,0);
+	glVertex3f(0.19,0.8,0);
+	glEnd();
+glPopMatrix();
+}
+sub footLa {
+#L
+
+glPushMatrix();
+
+glTranslatef(0, -0.5, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0,0.6,0);
+	glVertex3f(0,0,0);
+	glVertex3f(-0.05,0,-0.05);
+	glVertex3f(-0.05,0.6,-0.05);
+	glColor3f(0,1,0.6);
+	glVertex3f(-0.05,0.6,-0.05);
+	glVertex3f(-0.05,0,-0.05);
+	glVertex3f(-0.1,0,0);
+	glVertex3f(-0.1,0.6,0);
+	glColor3f(0,0.6,0.6);
+	glVertex3f(-0.05,0.6,0.05);
+	glVertex3f(-0.05,0,0.05);
+	glVertex3f(-0.1,0,0);
+	glVertex3f(-0.1,0.6,0);
+	glColor3f(0,1,1);
+	glVertex3f(0,0.6,0);
+	glVertex3f(0,0,0);
+	glVertex3f(-0.05,0,0.05);
+	glVertex3f(-0.05,0.6,0.05);
+	
+	glColor3f(0.2,0.4,1);
+	glVertex3f(0.05,0.6,0.05);
+	glVertex3f(0.05,0.5,0.05);
+	glVertex3f(-0.05,0.4,0.05);
+	glVertex3f(-0.05,0.6,0.05);
+	glColor3f(1,0.4,0.8);
+	glVertex3f(0.05,0.6,-0.05);
+	glVertex3f(0.05,0.5,-0.05);
+	glVertex3f(-0.05,0.4,-0.05);
+	glVertex3f(-0.05,0.6,-0.05);
+	glColor3f(0.5,1,0);
+	glVertex3f(0.05, 0.5, -0.05);
+	glVertex3f(0.05, 0.5, 0.05);
+	glVertex3f(-0.05, 0.4,0.05);
+	glVertex3f(-0.05,0.4, -0.05);
+	glEnd();
+glPopMatrix();
+}
+sub footLb {
+#L
+glPushMatrix();
+glTranslatef(0,0, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0,0,0);
+	glVertex3f(0,-0.6,0);
+	glVertex3f(-0.05,-0.6,-0.05);
+	glVertex3f(-0.05,0,-0.05);
+	glColor3f(0,1,0.6);
+	glVertex3f(-0.05,0,-0.05);
+	glVertex3f(-0.05,-0.6,-0.05);
+	glVertex3f(-0.1,-0.6,0);
+	glVertex3f(-0.1,0,0);
+	glColor3f(0,0,0.6);
+	glVertex3f(-0.05,0,0.05);
+	glVertex3f(-0.05,-0.6,0.05);
+	glVertex3f(-0.1,-0.6,0);
+	glVertex3f(-0.1,0,0);
+	glColor3f(0,1,1);
+	glVertex3f(0,0,0);
+	glVertex3f(0,-0.6,0);
+	glVertex3f(-0.05,-0.6,0.05);
+	glVertex3f(-0.05,0,0.05);
+	
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.65,0.1);
+	glVertex3f(-0.01,-0.7,0.1);
+	glVertex3f(-0.09,-0.7,0.1);
+	glVertex3f(-0.09,-0.65,0.1);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.7,0.1);
+	glVertex3f(-0.01,-0.65,0.1);
+	glVertex3f(-0.01,-0.6,0.05);
+	glVertex3f(-0.01,-0.7,0.05);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.6,0.05);
+	glVertex3f(-0.01,-0.7,0.05);
+	glVertex3f(-0.01,-0.7,-0.04);
+	glVertex3f(-0.01,-0.6,-0.04);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.6,-0.04);
+	glVertex3f(-0.01,-0.7,-0.04);
+	glVertex3f(-0.09,-0.7,-0.04);
+	glVertex3f(-0.09,-0.6,-0.04);
+	glColor3f(0.5,0.2,0.8);
+	glVertex3f(-0.09,-0.6,-0.04);
+	glVertex3f(-0.09,-0.7,-0.04);
+	glVertex3f(-0.09,-0.7,0.05);
+	glVertex3f(-0.09, -0.6,0.05);
+	glColor3f(1,0.2,0.2);
+	glVertex3f(-0.09,-0.7,0.05);
+	glVertex3f(-0.09, -0.6,0.05);
+	glVertex3f(-0.09,-0.65,0.1);
+	glVertex3f(-0.09,-0.7,0.1);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.6,0.05);
+	glVertex3f(-0.01,-0.65,0.1);
+	glVertex3f(-0.09,-0.65,0.1);
+	glVertex3f(-0.09,-0.6,0.05);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(-0.01,-0.6,-0.04);
+	glVertex3f(-0.01,-0.6,0.05);
+	glVertex3f(-0.09,-0.6,0.05);
+	glVertex3f(-0.09,-0.6,-0.04);
+	glEnd();
+glPopMatrix();
+}
+sub footRa {
+#R
+glPushMatrix();
+glTranslatef(0, -0.5, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.1,0.6,0);
+	glVertex3f(0.1,0,0);
+	glVertex3f(0.15,0,-0.05);
+	glVertex3f(0.15,0.6,-0.05);
+	glColor3f(0,0.6,0.6);
+	glVertex3f(0.15,0.6,-0.05);
+	glVertex3f(0.15,0,-0.05);
+	glVertex3f(0.2,0,0);
+	glVertex3f(0.2,0.6,0);
+	glColor3f(0,0.6,0.6);
+	glVertex3f(0.15,0.6,0.05);
+	glVertex3f(0.15,0,0.05);
+	glVertex3f(0.2,0,0);
+	glVertex3f(0.2,0.6,0);
+	glColor3f(0,1,1);
+	glVertex3f(0.1,0.6,0);
+	glVertex3f(0.1,0,0);
+	glVertex3f(0.15,0,0.05);
+	glVertex3f(0.15,0.6,0.05);
+	
+	glColor3f(0.3,0.4,0.7);
+	glVertex3f(0.05,0.6,0.05);
+	glVertex3f(0.05,0.5,0.05);
+	glVertex3f(0.15,0.4,0.05);
+	glVertex3f(0.15,0.6,0.05);
+	glColor3f(0.6,0.4,0);
+	glVertex3f(0.05,0.6,-0.05);
+	glVertex3f(0.05,0.5,-0.05);
+	glVertex3f(0.15,0.4,-0.05);
+	glVertex3f(0.15,0.6,-0.05);
+	glColor3f(1,0,0);
+	glVertex3f(0.05, 0.5, -0.05);
+	glVertex3f(0.05, 0.5, 0.05);
+	glVertex3f(0.15, 0.4,0.05);
+	glVertex3f(0.15,0.4, -0.05);
+	glEnd();
+glPopMatrix();
+}
+sub footRb {
+#R
+glPushMatrix();
+glTranslatef(0, 0, 0);
+	glBegin(GL_QUADS);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.1,0,0);
+	glVertex3f(0.1,-0.6,0);
+	glVertex3f(0.15,-0.6,-0.05);
+	glVertex3f(0.15,0,-0.05);
+	glColor3f(0,0.6,0.6);
+	glVertex3f(0.15,0,-0.05);
+	glVertex3f(0.15,-0.6,-0.05);
+	glVertex3f(0.2,-0.6,0);
+	glVertex3f(0.2,0,0);
+	glColor3f(0,0,0.6);
+	glVertex3f(0.15,0,0.05);
+	glVertex3f(0.15,-0.6,0.05);
+	glVertex3f(0.2,-0.6,0);
+	glVertex3f(0.2,0,0);
+	glColor3f(0,1,1);
+	glVertex3f(0.1,0,0);
+	glVertex3f(0.1,-0.6,0);
+	glVertex3f(0.15,-0.6,0.05);
+	glVertex3f(0.15,0,0.05);
+
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.65,0.1);
+	glVertex3f(0.11,-0.7,0.1);
+	glVertex3f(0.19,-0.7,0.1);
+	glVertex3f(0.19,-0.65,0.1);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.7,0.1);
+	glVertex3f(0.11,-0.65,0.1);
+	glVertex3f(0.11,-0.6,0.05);
+	glVertex3f(0.11,-0.7,0.05);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.6,0.05);
+	glVertex3f(0.11,-0.7,0.05);
+	glVertex3f(0.11,-0.7,-0.04);
+	glVertex3f(0.11,-0.6,-0.04);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.6,-0.04);
+	glVertex3f(0.11,-0.7,-0.04);
+	glVertex3f(0.19,-0.7,-0.04);
+	glVertex3f(0.19,-0.6,-0.04);
+	glColor3f(0.5,0.2,0.8);
+	glVertex3f(0.19,-0.6,-0.04);
+	glVertex3f(0.19,-0.7,-0.04);
+	glVertex3f(0.19,-0.7,0.05);
+	glVertex3f(0.19, -0.6,0.05);
+	glColor3f(1,0.2,0.2);
+	glVertex3f(0.19,-0.7,0.05);
+	glVertex3f(0.19, -0.6,0.05);
+	glVertex3f(0.19,-0.65,0.1);
+	glVertex3f(0.19,-0.7,0.1);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.6,0.05);
+	glVertex3f(0.11,-0.65,0.1);
+	glVertex3f(0.19,-0.65,0.1);
+	glVertex3f(0.19,-0.6,0.05);
+	glColor3f(0,0.2,0.2);
+	glVertex3f(0.11,-0.6,-0.04);
+	glVertex3f(0.11,-0.6,0.05);
+	glVertex3f(0.19,-0.6,0.05);
+	glVertex3f(0.19,-0.6,-0.04);
+	glEnd();
+glPopMatrix();
+}
+1; 
+  </code>
+</pre>
+</body>
